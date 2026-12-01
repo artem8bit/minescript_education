@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minescript — мой первый урок Python в Minecraft</title>
+<style>
+:root{
+  --bg:#f4f6f2;--paper:#fff;--ink:#24332d;--muted:#66766d;
+  --green:#2f7658;--green-soft:#e7f2eb;--orange:#f2a65a;
+  --line:#e2e9e3;--code:#17231f;--code-ink:#e7f2eb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#203d31;color:#fff;padding:42px 20px 38px}
+.hero,.wrap{max-width:900px;margin:auto}
+.eyebrow{color:#c9e2d2;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:12px 0}
+header p{max-width:620px;color:#dce9df;margin:12px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{background:#315744;color:#fff;border:1px solid #547461;border-radius:99px;padding:5px 11px;font-size:13px}
+.wrap{padding:26px 18px 56px}
+section,.intro{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 17px;box-shadow:0 4px 18px #203d3108}
+h2{font-size:23px;margin:0 0 12px;line-height:1.25}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:8px 0}
+.lead{font-size:17px}
+.note{background:var(--green-soft);border-left:4px solid var(--green);padding:12px 15px;border-radius:8px;margin:14px 0}
+.steps{padding-left:22px;margin:10px 0}
+.steps li{padding:3px 0}
+.codebox{background:var(--code);border-radius:12px;overflow:hidden;margin:12px 0 16px}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;color:#b9d1c2;font-size:13px;border-bottom:1px solid #34463e}
+.copy{background:#315744;color:white;border:1px solid #557565;border-radius:7px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{background:#3d6c53}
+pre{margin:0;padding:16px;overflow:auto;color:var(--code-ink);font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+code.inline{background:#edf2ed;padding:2px 6px;border-radius:5px;font: .92em ui-monospace,monospace}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile b{display:block;color:var(--green);font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:13px}
+.task{padding:13px 15px;border:1px solid var(--line);border-radius:11px;margin:10px 0}
+.task strong{display:block;margin-bottom:4px}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:7px 0}
+.checklist input{accent-color:var(--green);margin-right:8px;width:16px;height:16px;vertical-align:middle}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+a{color:var(--green);font-weight:600}
+@media(max-width:620px){.grid{grid-template-columns:1fr}section,.intro{padding:18px}header{padding:32px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Твой первый урок · Python + Minecraft</div>
+    <h1>Знакомство с Minescript</h1>
+    <p>Научись управлять Minecraft с помощью Python: выводить сообщения, узнавать координаты и создавать блоки.</p>
+    <div class="pills"><span class="pill">11 лет</span><span class="pill">Урок 1</span><span class="pill">Практика</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h2>Что такое Minescript?</h2>
+    <p class="lead"><b>Minescript</b> — мод для Minecraft, который позволяет запускать Python-скрипты и взаимодействовать с игровым миром с помощью кода.</p>
+    <p>Вместо того чтобы каждый раз выполнять действие вручную, можно написать программу — и поручить это Minecraft.</p>
+    <div class="note"><b>Как запускается программа?</b><br>Файл <code class="inline">hello.py</code> сохраняется в папке <code class="inline">minecraft/minescript</code>. Затем открой чат Minecraft и введи <code class="inline">\hello</code> — без окончания <code class="inline">.py</code>.</div>
+  </div>
+
+  <section>
+    <h2>1. Подключаем библиотеку</h2>
+    <p>Чтобы использовать инструменты Minescript, сначала подключаем библиотеку:</p>
+    <div class="codebox"><div class="codehead"><span>Начало каждой программы</span><button class="copy" type="button">Копировать код</button></div><pre><code>import minescript</code></pre></div>
+    <p><b>Библиотека</b> — это набор готовых инструментов, которые можно использовать в своей программе.</p>
+  </section>
+
+  <section>
+    <h2>2. Выводим сообщение</h2>
+    <p>Функция <code class="inline">echo()</code> показывает сообщение в чате только тебе.</p>
+    <div class="codebox"><div class="codehead"><span>hello.py</span><button class="copy" type="button">Копировать код</button></div><pre><code>import minescript
+
+minescript.echo("Привет, Minecraft!")
+minescript.echo("Я учусь программировать!")</code></pre></div>
+    <p>А функция <code class="inline">chat()</code> отправляет сообщение в общий игровой чат — его могут увидеть другие игроки.</p>
+    <div class="codebox"><div class="codehead"><span>Сообщение всем игрокам</span><button class="copy" type="button">Копировать код</button></div><pre><code>import minescript
+
+minescript.chat("Всем привет!")</code></pre></div>
+    <div class="note"><b>Запомни:</b> <code class="inline">echo()</code> — сообщение тебе. <code class="inline">chat()</code> — сообщение в общий чат.</div>
+  </section>
+
+  <section>
+    <h2>3. Узнаём координаты игрока</h2>
+    <p>У каждого места в Minecraft есть координаты — три числа, которые показывают положение в мире.</p>
+    <div class="grid">
+      <div class="tile"><b>X</b>Положение по одной горизонтальной оси.</div>
+      <div class="tile"><b>Y</b>Высота: выше или ниже.</div>
+      <div class="tile"><b>Z</b>Положение по другой горизонтальной оси.</div>
+      <div class="tile"><b>Переменная</b>Именованное место, где программа хранит значение.</div>
+    </div>
+    <div class="codebox"><div class="codehead"><span>coordinates.py</span><button class="copy" type="button">Копировать код</button></div><pre><code>import minescript
+
+x, y, z = minescript.player_position()
+
+minescript.echo("Мои координаты:")
+minescript.echo(x)
+minescript.echo(y)
+minescript.echo(z)</code></pre></div>
+    <p>Строка <code class="inline">x, y, z = minescript.player_position()</code> получает координаты и сохраняет их в три переменные.</p>
+  </section>
+
+  <section>
+    <h2>4. Создаём блок с помощью Python</h2>
+    <p>Функция <code class="inline">execute()</code> позволяет выполнить команду Minecraft из Python.</p>
+    <div class="codebox"><div class="codehead"><span>gold.py — золотой блок под игроком</span><button class="copy" type="button">Копировать код</button></div><pre><code>import minescript
+
+minescript.execute("setblock ~ ~-1 ~ gold_block")</code></pre></div>
+    <p>Разберём команду:</p>
+    <table>
+      <tr><th>Часть</th><th>Что означает</th></tr>
+      <tr><td><code class="inline">setblock</code></td><td>Поставить один блок.</td></tr>
+      <tr><td><code class="inline">~ ~-1 ~</code></td><td>Координаты относительно игрока: прямо под ним.</td></tr>
+      <tr><td><code class="inline">gold_block</code></td><td>Какой блок поставить — золотой.</td></tr>
+    </table>
+    <div class="note">Попробуй заменить <code class="inline">gold_block</code> на <code class="inline">diamond_block</code>, чтобы поставить алмазный блок.</div>
+  </section>
+
+  <section>
+    <h2>5. Что нужно запомнить?</h2>
+    <table>
+      <tr><th>Команда или понятие</th><th>Значение</th></tr>
+      <tr><td><code class="inline">import minescript</code></td><td>Подключает библиотеку.</td></tr>
+      <tr><td><code class="inline">echo()</code></td><td>Показывает сообщение тебе.</td></tr>
+      <tr><td><code class="inline">chat()</code></td><td>Пишет в общий чат.</td></tr>
+      <tr><td><code class="inline">player_position()</code></td><td>Получает координаты игрока.</td></tr>
+      <tr><td><code class="inline">execute()</code></td><td>Выполняет команду Minecraft.</td></tr>
+      <tr><td><b>Переменная</b></td><td>Хранит значение, например координату.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>6. Домашнее задание</h2>
+    <p class="lead"><b>Создай программу «Мой Minecraft-помощник».</b></p>
+    <p>Сделай один Python-файл, который умеет выполнять все четыре действия:</p>
+    <div class="task"><strong>1. Поздороваться</strong>Вывести приветствие с помощью <code class="inline">echo()</code>.</div>
+    <div class="task"><strong>2. Показать координаты</strong>Получить координаты игрока и вывести X, Y и Z.</div>
+    <div class="task"><strong>3. Поставить блок</strong>Создать под игроком блок, который ты сам выберешь.</div>
+    <div class="task"><strong>4. Написать всем</strong>Отправить сообщение в общий чат с помощью <code class="inline">chat()</code>.</div>
+    <h3>Чек-лист перед отправкой преподавателю</h3>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> Я создал Python-файл.</label></li>
+      <li><label><input type="checkbox"> Я использовал все четыре действия.</label></li>
+      <li><label><input type="checkbox"> Я запустил программу в Minecraft.</label></li>
+      <li><label><input type="checkbox"> Я проверил, что всё работает.</label></li>
+      <li><label><input type="checkbox"> Я сделал скриншот результата.</label></li>
+    </ul>
+    <div class="note"><b>Дополнительное задание:</b> придумай ещё одну полезную функцию для своего Minecraft-помощника. Что бы ты хотел автоматизировать в игре?</div>
+  </section>
+
+  <section>
+    <h2>Готово? Проверь себя</h2>
+    <p>Попробуй ответить без подсказок:</p>
+    <ol class="steps">
+      <li>Как подключить библиотеку Minescript?</li>
+      <li>Чем отличаются <code class="inline">echo()</code> и <code class="inline">chat()</code>?</li>
+      <li>За что отвечает координата Y?</li>
+      <li>Как запустить файл <code class="inline">hello.py</code> из игрового чата?</li>
+    </ol>
+  </section>
+  <footer>Материал к уроку 1 · Python + Minecraft · Minescript</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const code=button.closest('.codebox').querySelector('code').innerText;
+    try{
+      await navigator.clipboard.writeText(code);
+      button.textContent='Скопировано!';
+    }catch(e){
+      const area=document.createElement('textarea');
+      area.value=code;document.body.appendChild(area);area.select();
+      document.execCommand('copy');area.remove();
+      button.textContent='Скопировано!';
+    }
+    setTimeout(()=>button.textContent='Копировать код',1500);
+  });
+});
+</script>
+</body>
+</html>
